@@ -88,6 +88,34 @@
     <h2 style="margin-top:0" id="m-name">Welcome.</h2>
     <p>Signed in as <strong id="m-email"></strong> — you are past the barrier, at the desk. Everything the house publishes passes one gate before it reaches you; what follows is that record, and the doors to every room of the house.</p>
 
+    <div class="panel" id="iq-gate">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The Intelligence Test</p>
+      <h2 style="margin-top:0">One more door: the intelligence test</h2>
+      <p>This desk is for thinkers. Before the desk opens, take the house intelligence test — eight questions of reasoning, patterns, number sense, and word sense. <strong>Six of eight opens the desk.</strong> It is a thinking test taken here, on your device — not a clinical score, and there is no penalty for trying again.</p>
+      <form class="join-form" id="iq-test" novalidate>
+        <div class="field"><label>1. What comes next: 2, 6, 12, 20, 30, …?</label>
+          <select id="iq-q1"><option value="">Choose…</option><option value="a">36</option><option value="b">40</option><option value="c">42</option><option value="d">44</option></select></div>
+        <div class="field"><label>2. If all Bloops are Razzies, and all Razzies are Lazzies, are all Bloops certainly Lazzies?</label>
+          <select id="iq-q2"><option value="">Choose…</option><option value="a">Yes</option><option value="b">No</option><option value="c">Only on Fridays</option></select></div>
+        <div class="field"><label>3. A book and a pen cost $11 together. The book costs $10 more than the pen. What does the pen cost?</label>
+          <select id="iq-q3"><option value="">Choose…</option><option value="a">$1.00</option><option value="b">$0.50</option><option value="c">$0.10</option><option value="d">$5.00</option></select></div>
+        <div class="field"><label>4. Which one does not belong?</label>
+          <select id="iq-q4"><option value="">Choose…</option><option value="a">Apple</option><option value="b">Banana</option><option value="c">Grape</option><option value="d">Carrot</option></select></div>
+        <div class="field"><label>5. Water is to ice as milk is to…</label>
+          <select id="iq-q5"><option value="">Choose…</option><option value="a">Cow</option><option value="b">Bottle</option><option value="c">Cheese</option><option value="d">Glass</option></select></div>
+        <div class="field"><label>6. A train travels 60 miles per hour for 2.5 hours. How far does it go?</label>
+          <select id="iq-q6"><option value="">Choose…</option><option value="a">120 miles</option><option value="b">150 miles</option><option value="c">180 miles</option><option value="d">240 miles</option></select></div>
+        <div class="field"><label>7. Which word can follow sun, moon, and star?</label>
+          <select id="iq-q7"><option value="">Choose…</option><option value="a">Light</option><option value="b">Set</option><option value="c">Burn</option><option value="d">Dial</option></select></div>
+        <div class="field"><label>8. If today is Saturday, what day is the day after tomorrow?</label>
+          <select id="iq-q8"><option value="">Choose…</option><option value="a">Sunday</option><option value="b">Monday</option><option value="c">Tuesday</option><option value="d">Friday</option></select></div>
+        <p class="form-error" id="iq-status" role="alert"></p>
+        <button class="btn" type="submit">Open the desk</button>
+      </form>
+    </div>
+
+    <div id="desk-content" hidden>
+
     <div class="panel">
       <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Latest from the newsroom</p>
       <h2 style="margin-top:0">The newest gated stories</h2>
@@ -183,6 +211,7 @@
         <button class="btn ghost" type="button" id="m-signout">Sign out</button>
       </div>
     </div>
+    </div><!-- /#desk-content -->
   </div>
 
   <div class="learn">
@@ -271,6 +300,49 @@
       showPassed();
     } else {
       status.textContent = "That is " + right + " of " + total + ". The house law is on the Values and Peace pages — read, and try again. There is no penalty for trying.";
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var area = document.getElementById("member-area");
+  var gate = document.getElementById("iq-gate");
+  var desk = document.getElementById("desk-content");
+  if (!area || !gate || !desk) { return; }
+  function passed() { try { return localStorage.getItem("uweIQ") === "passed"; } catch (e) { return false; } }
+  function apply() {
+    if (area.hidden) { return; }
+    if (passed()) { gate.hidden = true; desk.hidden = false; }
+    else { gate.hidden = false; desk.hidden = true; }
+  }
+  try {
+    var mo = new MutationObserver(apply);
+    mo.observe(area, { attributes: true, attributeFilter: ["hidden"] });
+  } catch (e) {}
+  apply();
+  setTimeout(apply, 800); setTimeout(apply, 2000);
+  var form = document.getElementById("iq-test");
+  var status = document.getElementById("iq-status");
+  if (!form) { return; }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var answers = { "iq-q1": "c", "iq-q2": "a", "iq-q3": "b", "iq-q4": "d", "iq-q5": "c", "iq-q6": "b", "iq-q7": "a", "iq-q8": "b" };
+    var right = 0, total = 0;
+    for (var id in answers) {
+      total++;
+      var el = document.getElementById(id);
+      if (el && el.value === answers[id]) { right++; }
+    }
+    if (right >= 6) {
+      try { localStorage.setItem("uweIQ", "passed"); } catch (e) {}
+      status.textContent = "";
+      apply();
+      window.scrollTo(0, 0);
+    } else {
+      status.textContent = "That is " + right + " of " + total + " — the desk opens at 6. Think it through and try again; there is no penalty for trying.";
     }
   });
 })();
