@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Intelligence Desk — United World Earth</title>
+<meta name="description" content="The United World Earth Intelligence Desk: the members' door past the sign-in barrier — the newsroom's latest, every desk of the house, and the Superintelligence Processor's gated picks. Sign in with your United World Earth membership.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="United World Earth Intelligence — home">
+      <span class="brand-name">UNITED <span class="w-gold">WORLD</span> EARTH</span>
+      <span class="brand-sub" style="display:block">Intelligence — <b>intelligence.unitedworldearth.com</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Intelligence</a></li>
+        <li><a href="https://unitedworldearth.com/news.html">News</a></li>
+        <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="member-row">
+    <div class="wrap"><span class="member-chip" id="member-chip"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="kicker gold">United World Earth — Sign Up</p>
+  <h1>Sign Up for Intelligence</h1>
+  <p class="lede">One original account runs the whole house. Sign up here — on the Intelligence Desk's own door — and the <strong>same email and password</strong> opens every United World Earth site: the News desk, the Coin wallet, the School, TNT OS, and this desk. No second account, no separate intelligence login.</p>
+  <p>Membership is two fields — an email and a password. There are no dues and nothing to buy. Your account is yours: the desk shows you your own record and the public record, and nothing of anyone else's.</p>
+
+<div id="auth-forms">
+    <p class="lede">This door stands past the sign-in barrier. It is the members&rsquo; intelligence desk of United World Earth — the newsroom&rsquo;s latest gated stories, every desk of the house in one place, and your own account. Sign in or join with the same email and password as your United World Earth membership.</p>
+    <p>Nothing here is secret and nothing here watches you: the desk gathers what the house has already published, checks it twice, and lays it out for the people who belong to it. Privacy protection and security stand at the front of this house — the desk shows a member their own account and the public record, and nothing of anyone else&rsquo;s.</p>
+
+    <form class="join-form" id="join-form" novalidate>
+      <h2 style="margin-top:0">Join — become a member</h2>
+      <div class="field">
+        <label for="j-name">Your name (optional)</label>
+        <input type="text" id="j-name" name="name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="j-email">Email address — your login</label>
+        <input type="email" id="j-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="j-password">Password</label>
+        <input type="password" id="j-password" name="password" autocomplete="new-password" required>
+      </div>
+      <div class="check-field">
+        <input type="checkbox" id="j-consent" name="consent" required>
+        <label for="j-consent">Add me to the United World Earth member roll and the United World Earth mailing list. I understand my email address is my login, and I can be removed at any time — the removal form is on the Join page.</label>
+      </div>
+      <p class="form-error" id="j-status" role="alert"></p>
+      <button class="btn" type="submit">Create my account</button>
+      <p class="form-note" style="margin-top:14px">Your password is handled only by the site's sign-in service (Supabase Auth), which stores it hashed — this page never stores it, logs it, or sends it anywhere else.</p>
+    </form>
+
+    <hr class="rule">
+
+    <form class="join-form" id="signin-form" novalidate>
+      <h2 style="margin-top:0">Already a member? Sign in</h2>
+      <div class="field">
+        <label for="s-email">Email address</label>
+        <input type="email" id="s-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="s-password">Password</label>
+        <input type="password" id="s-password" name="password" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="s-status" role="alert"></p>
+      <button class="btn ghost" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The standing order of this door</p>
+    <h2 style="margin-top:0">Three tests verify an account</h2>
+    <p><strong>Test One — the Word:</strong> sign up with your email, your password, and your word — the consent you give when you join. <strong>Test Two — the Mind:</strong> the Intelligence Test, eight questions, six to pass. <strong>Test Three — the Law:</strong> five questions on the law of this house. Pass all three and your account stands <strong>verified — verified until booted out:</strong> verification ends only when the house removes someone for cause. That is law and order online — justice and freedom for the internet, with liberty in mind for every user who donates information, and for the policymakers who contribute alongside them to a United World Earth.</p>
+  </div>
+
+  <div id="member-area" hidden>
+    <h2 style="margin-top:0" id="m-name">Welcome.</h2>
+    <p>Signed in as <strong id="m-email"></strong> — you are past the barrier, at the desk. Everything the house publishes passes one gate before it reaches you; what follows is that record, and the doors to every room of the house.</p>
+
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Account verification</p>
+      <h2 style="margin-top:0">Your three tests</h2>
+      <p id="vs-line">Test One — the Word: <strong id="vs-1">…</strong> · Test Two — the Mind: <strong id="vs-2">…</strong> · Test Three — the Law: <strong id="vs-3">…</strong></p>
+      <p class="small" id="vs-summary">Pass all three and your account stands verified at this desk — verified until booted out.</p>
+    </div>
+
+    <div class="panel" id="iq-gate">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Test Two — the Mind · The Intelligence Test</p>
+      <h2 style="margin-top:0">One more door: the intelligence test</h2>
+      <p>This desk is for thinkers. Before the desk opens, take the house intelligence test — eight questions of reasoning, patterns, number sense, and word sense. <strong>Six of eight opens the desk.</strong> It is a thinking test taken here, on your device — not a clinical score, and there is no penalty for trying again.</p>
+      <form class="join-form" id="iq-test" novalidate>
+        <div class="field"><label>1. What comes next: 2, 6, 12, 20, 30, …?</label>
+          <select id="iq-q1"><option value="">Choose…</option><option value="a">36</option><option value="b">40</option><option value="c">42</option><option value="d">44</option></select></div>
+        <div class="field"><label>2. If all Bloops are Razzies, and all Razzies are Lazzies, are all Bloops certainly Lazzies?</label>
+          <select id="iq-q2"><option value="">Choose…</option><option value="a">Yes</option><option value="b">No</option><option value="c">Only on Fridays</option></select></div>
+        <div class="field"><label>3. A book and a pen cost $11 together. The book costs $10 more than the pen. What does the pen cost?</label>
+          <select id="iq-q3"><option value="">Choose…</option><option value="a">$1.00</option><option value="b">$0.50</option><option value="c">$0.10</option><option value="d">$5.00</option></select></div>
+        <div class="field"><label>4. Which one does not belong?</label>
+          <select id="iq-q4"><option value="">Choose…</option><option value="a">Apple</option><option value="b">Banana</option><option value="c">Grape</option><option value="d">Carrot</option></select></div>
+        <div class="field"><label>5. Water is to ice as milk is to…</label>
+          <select id="iq-q5"><option value="">Choose…</option><option value="a">Cow</option><option value="b">Bottle</option><option value="c">Cheese</option><option value="d">Glass</option></select></div>
+        <div class="field"><label>6. A train travels 60 miles per hour for 2.5 hours. How far does it go?</label>
+          <select id="iq-q6"><option value="">Choose…</option><option value="a">120 miles</option><option value="b">150 miles</option><option value="c">180 miles</option><option value="d">240 miles</option></select></div>
+        <div class="field"><label>7. Which word can follow sun, moon, and star?</label>
+          <select id="iq-q7"><option value="">Choose…</option><option value="a">Light</option><option value="b">Set</option><option value="c">Burn</option><option value="d">Dial</option></select></div>
+        <div class="field"><label>8. If today is Saturday, what day is the day after tomorrow?</label>
+          <select id="iq-q8"><option value="">Choose…</option><option value="a">Sunday</option><option value="b">Monday</option><option value="c">Tuesday</option><option value="d">Friday</option></select></div>
+        <p class="form-error" id="iq-status" role="alert"></p>
+        <button class="btn" type="submit">Open the desk</button>
+      </form>
+    </div>
+
+    
+  <p class="small">Already signed up? The same form signs you in. Once you are in, the desk itself is one click away: <a href="index.html">Open the Intelligence Desk</a>.</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>United World Earth Intelligence</h4>
+        <p>The members&rsquo; intelligence desk of United World Earth. Positive news, double-checked, behind one honest door: your own membership.</p>
+      </div>
+      <div>
+        <h4>Doors</h4>
+        <ul>
+          <li><a href="https://unitedworldearth.com/news.html">Enchanted News Network</a></li>
+          <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
+          <li><a href="https://coin.unitedworldearth.com/">Coin Wallet</a></li>
+          <li><a href="https://unitedworldearth.com/join.html">Join / Membership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The fine print, in plain sight</h4>
+        <p>This desk shows a signed-in member the house&rsquo;s published record and their own account — never another member&rsquo;s information. The member roll is private and is never published.</p>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>© <span id="footer-year">2026</span> United World Earth</span>
+      <span class="motto">Freedom, Liberty and Justice for all. One World United.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/vendor/supabase/2.120.0/supabase.js"></script>
+<script src="assets/member.js"></script>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("intel-news");
+  if (!list) { return; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  fetch("https://unitedworldearth.com/data/news.json")
+    .then(function (r) { if (!r.ok) { throw new Error("load"); } return r.json(); })
+    .then(function (d) {
+      var stories = (d && d.stories) ? d.stories : d;
+      if (!stories || !stories.length) { throw new Error("empty"); }
+      list.innerHTML = stories.slice(0, 5).map(function (s) {
+        return '<li><span><strong>' + esc(s.type || "News") + '</strong> · ' + esc(s.headline) + '</span></li>';
+      }).join("");
+    })
+    .catch(function () {
+      list.innerHTML = '<li><span>The newsroom&rsquo;s latest could not be read just now — the News desk itself is one click away, above.</span></li>';
+    });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("contrib-test");
+  if (!form) { return; }
+  var passedBox = document.getElementById("contrib-passed");
+  var status = document.getElementById("ct-status");
+  function showPassed() {
+    if (passedBox) { passedBox.hidden = false; }
+    form.hidden = true;
+  }
+  try { if (localStorage.getItem("uweContributor") === "passed") { showPassed(); } } catch (e) {}
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var answers = { "ct-q1": "b", "ct-q2": "a", "ct-q3": "c", "ct-q4": "a", "ct-q5": "b" };
+    var right = 0, total = 0;
+    for (var id in answers) {
+      total++;
+      var el = document.getElementById(id);
+      if (el && el.value === answers[id]) { right++; }
+    }
+    if (right === total) {
+      try { localStorage.setItem("uweContributor", "passed"); localStorage.setItem("uweLawTest", "passed"); } catch (e) {}
+      status.textContent = "";
+      showPassed();
+    } else {
+      status.textContent = "That is " + right + " of " + total + ". The house law is on the Values and Peace pages — read, and try again. There is no penalty for trying.";
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var area = document.getElementById("member-area");
+  var gate = document.getElementById("iq-gate");
+  var desk = document.getElementById("desk-content");
+  if (!area || !gate || !desk) { return; }
+  function passed() { try { return localStorage.getItem("uweIQ") === "passed"; } catch (e) { return false; } }
+  function fillStatus() {
+    function mark(id, ok) { var el = document.getElementById(id); if (el) { el.textContent = ok ? "passed ✓" : "not yet"; } }
+    mark("vs-1", true);
+    mark("vs-2", passed());
+    var law = false; try { law = localStorage.getItem("uweLawTest") === "passed"; } catch (e) {}
+    mark("vs-3", law);
+    var sum = document.getElementById("vs-summary");
+    if (sum && passed() && law) { sum.textContent = "All three tests passed — your account stands verified at this desk. Verified until booted out."; }
+  }
+  function apply() {
+    if (area.hidden) { return; }
+    fillStatus();
+    if (passed()) { gate.hidden = true; desk.hidden = false; }
+    else { gate.hidden = false; desk.hidden = true; }
+  }
+  try {
+    var mo = new MutationObserver(apply);
+    mo.observe(area, { attributes: true, attributeFilter: ["hidden"] });
+  } catch (e) {}
+  apply();
+  setTimeout(apply, 800); setTimeout(apply, 2000);
+  var form = document.getElementById("iq-test");
+  var status = document.getElementById("iq-status");
+  if (!form) { return; }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var answers = { "iq-q1": "c", "iq-q2": "a", "iq-q3": "b", "iq-q4": "d", "iq-q5": "c", "iq-q6": "b", "iq-q7": "a", "iq-q8": "b" };
+    var right = 0, total = 0;
+    for (var id in answers) {
+      total++;
+      var el = document.getElementById(id);
+      if (el && el.value === answers[id]) { right++; }
+    }
+    if (right >= 6) {
+      try { localStorage.setItem("uweIQ", "passed"); } catch (e) {}
+      status.textContent = "";
+      apply();
+      window.scrollTo(0, 0);
+    } else {
+      status.textContent = "That is " + right + " of " + total + " — the desk opens at 6. Think it through and try again; there is no penalty for trying.";
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("writer-form");
+  var locked = document.getElementById("writer-locked");
+  if (!form) { return; }
+  var status = document.getElementById("wr-status");
+  var SB_URL = "https://ybfqhbbpntfsvzkixrmd.supabase.co";
+  var SB_KEY = "sb_publishable_eql-gimqJiKlIG7jFeb5ew_uw_QuQa1";
+  function isContributor() { try { return localStorage.getItem("uweContributor") === "passed"; } catch (e) { return false; } }
+  function apply() {
+    var ok = isContributor();
+    form.hidden = !ok;
+    if (locked) { locked.hidden = ok; }
+  }
+  apply();
+  setInterval(apply, 1500);
+  var busy = false;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (busy) { return; }
+    if (!isContributor()) { status.textContent = "The writer's door opens with Test Three — pass the house-law test above first."; return; }
+    function val(id) { var el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; }
+    var byline = val("wr-name");
+    var headline = val("wr-headline");
+    var type = val("wr-type") || "OPINION";
+    var body = val("wr-body");
+    var sources = val("wr-sources");
+    var agree = document.getElementById("wr-agree");
+    var emailEl = document.getElementById("m-email");
+    var email = emailEl ? String(emailEl.textContent || "").trim().toLowerCase() : "";
+    if (!headline) { status.textContent = "Give your piece a headline."; return; }
+    if (!body) { status.textContent = "Write the piece itself — the desk can only judge what it can read."; return; }
+    var srcLines = sources.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length; });
+    var hasLink = srcLines.some(function (s) { return /^https?:\/\//i.test(s); });
+    if (!hasLink) { status.textContent = "Add at least one source link — every claim must trace to a named source."; return; }
+    if (!agree || !agree.checked) { status.textContent = "Tick the Contributor Agreement line so the desk may publish your work."; return; }
+    if (!email) { status.textContent = "Your sign-in email was not found on this page — sign in again, then send."; return; }
+    busy = true;
+    status.textContent = "Sending to the desk…";
+    fetch(SB_URL + "/rest/v1/uwe_writer_submissions", {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify({ email: email, byline: byline || null, headline: headline, story_type: type, body: body, sources: sources, agreement_version: "uwe-contributor-1.0" })
+    }).then(function (r) {
+      busy = false;
+      if (r.ok) {
+        status.textContent = "Received — your piece is in the desk's queue. It will be read and double-checked like the house's own; if it is selected, it publishes under your byline and earns 10 United World Earth Coins.";
+        form.reset();
+      } else {
+        status.textContent = "The desk could not take your piece just now. Please try again in a moment.";
+      }
+    }).catch(function () {
+      busy = false;
+      status.textContent = "The desk could not take your piece just now. Please try again in a moment.";
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -34,6 +34,13 @@
   <p class="kicker gold">United World Earth — Members&rsquo; Intelligence</p>
   <h1>The Intelligence Desk</h1>
 
+  <div class="panel" style="text-align:left">
+    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">New to the house?</p>
+    <h2 style="margin-top:0">Sign up for Intelligence</h2>
+    <p>One original United World Earth account opens every door in the house — this desk included. Sign up on the desk's own page, with the same email and password you use everywhere here.</p>
+    <p><a class="btn" href="join.html">Sign Up for Intelligence</a> <a class="btn ghost" href="#auth-forms">Sign in below</a></p>
+  </div>
+
   <div id="auth-forms">
     <p class="lede">This door stands past the sign-in barrier. It is the members&rsquo; intelligence desk of United World Earth — the newsroom&rsquo;s latest gated stories, every desk of the house in one place, and your own account. Sign in or join with the same email and password as your United World Earth membership.</p>
     <p>Nothing here is secret and nothing here watches you: the desk gathers what the house has already published, checks it twice, and lays it out for the people who belong to it. Privacy protection and security stand at the front of this house — the desk shows a member their own account and the public record, and nothing of anyone else&rsquo;s.</p>
@@ -131,6 +138,13 @@
       </ul>
       <p class="small">Every story here was double-checked against its named sources before it posted — the desk&rsquo;s standing law. Columns are labeled Opinion; reports are labeled News.</p>
       <p><a class="btn ghost" href="https://unitedworldearth.com/news.html">Open the News desk</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Long-form · Analysis · Explainers</p>
+      <h2 style="margin-top:0">The Advanced Desk — articles &amp; news, in full</h2>
+      <p>The desk's deepest work, laid out whole: the full text of the newest stories and analysis, with the reasoning, the honest limits, and the named sources — not just the headlines. Opinion is labeled Opinion; reports are labeled News.</p>
+      <div id="adv-list"><p class="small">Reading the desk&rsquo;s latest&hellip;</p></div>
     </div>
 
     <div class="panel">
@@ -284,6 +298,7 @@
           <li><a href="https://unitedworldearth.com/news.html">Enchanted News Network</a></li>
           <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
           <li><a href="https://coin.unitedworldearth.com/">Coin Wallet</a></li>
+          <li><a href="join.html">Sign Up for Intelligence</a></li>
           <li><a href="https://unitedworldearth.com/join.html">Join / Membership</a></li>
         </ul>
       </div>
@@ -465,6 +480,43 @@
       status.textContent = "The desk could not take your piece just now. Please try again in a moment.";
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var host = document.getElementById("adv-list");
+  if (!host) { return; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  fetch("https://unitedworldearth.com/data/news.json")
+    .then(function (r) { if (!r.ok) { throw new Error("load"); } return r.json(); })
+    .then(function (d) {
+      var stories = (d && d.stories) ? d.stories : d;
+      if (!stories || !stories.length) { throw new Error("empty"); }
+      host.innerHTML = stories.slice(0, 8).map(function (s) {
+        var body = Array.isArray(s.body) ? s.body : (s.body ? [s.body] : []);
+        var head = body.slice(0, 2).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+        var rest = body.slice(2).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+        var srcs = (s.sources || []).map(function (x) {
+          return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a></li>";
+        }).join("");
+        var more = "";
+        if (rest || srcs) {
+          more = '<details><summary style="cursor:pointer;letter-spacing:.14em;text-transform:uppercase;font-size:12px">Read the full piece</summary>' + rest +
+            (srcs ? '<p class="small" style="margin-bottom:4px">Sources</p><ul class="small">' + srcs + "</ul>" : "") + "</details>";
+        }
+        return '<article style="border-top:1px solid #333;padding:18px 0">' +
+          '<p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">' +
+          esc(s.type || "News") + (s.column ? " · " + esc(s.column) : "") + (s.date ? " · " + esc(s.date) : "") + "</p>" +
+          '<h3 style="margin:0 0 8px">' + esc(s.headline) + "</h3>" +
+          (s.dek ? '<p class="small">' + esc(s.dek) + "</p>" : "") + head + more +
+          (s.author ? '<p class="small">By ' + esc(s.author) + "</p>" : "") + "</article>";
+      }).join("");
+    })
+    .catch(function () {
+      host.innerHTML = '<p class="small">The Advanced Desk could not be read just now — the News desk itself is one click away, above.</p>';
+    });
 })();
 </script>
 </body>
