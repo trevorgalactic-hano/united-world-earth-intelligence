@@ -80,16 +80,23 @@
 
   <div class="panel">
     <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The standing order of this door</p>
-    <h2 style="margin-top:0">Three checks, verified until removed</h2>
-    <p><strong>The three checks of the door:</strong> your email, your password, and your word — the consent you give when you join. <strong>Once verified, verified until booted out:</strong> a member stays verified, and verification ends only when the house removes someone for cause. That is law and order online — justice and freedom for the internet, with liberty in mind for every user who donates information, and for the policymakers who contribute alongside them to a United World Earth.</p>
+    <h2 style="margin-top:0">Three tests verify an account</h2>
+    <p><strong>Test One — the Word:</strong> sign up with your email, your password, and your word — the consent you give when you join. <strong>Test Two — the Mind:</strong> the Intelligence Test, eight questions, six to pass. <strong>Test Three — the Law:</strong> five questions on the law of this house. Pass all three and your account stands <strong>verified — verified until booted out:</strong> verification ends only when the house removes someone for cause. That is law and order online — justice and freedom for the internet, with liberty in mind for every user who donates information, and for the policymakers who contribute alongside them to a United World Earth.</p>
   </div>
 
   <div id="member-area" hidden>
     <h2 style="margin-top:0" id="m-name">Welcome.</h2>
     <p>Signed in as <strong id="m-email"></strong> — you are past the barrier, at the desk. Everything the house publishes passes one gate before it reaches you; what follows is that record, and the doors to every room of the house.</p>
 
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Account verification</p>
+      <h2 style="margin-top:0">Your three tests</h2>
+      <p id="vs-line">Test One — the Word: <strong id="vs-1">…</strong> · Test Two — the Mind: <strong id="vs-2">…</strong> · Test Three — the Law: <strong id="vs-3">…</strong></p>
+      <p class="small" id="vs-summary">Pass all three and your account stands verified at this desk — verified until booted out.</p>
+    </div>
+
     <div class="panel" id="iq-gate">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The Intelligence Test</p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Test Two — the Mind · The Intelligence Test</p>
       <h2 style="margin-top:0">One more door: the intelligence test</h2>
       <p>This desk is for thinkers. Before the desk opens, take the house intelligence test — eight questions of reasoning, patterns, number sense, and word sense. <strong>Six of eight opens the desk.</strong> It is a thinking test taken here, on your device — not a clinical score, and there is no penalty for trying again.</p>
       <form class="join-form" id="iq-test" novalidate>
@@ -152,11 +159,11 @@
     </div>
 
     <div class="panel">
-      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Contributors</p>
-      <h2 style="margin-top:0">Become a contributor — take the test</h2>
-      <p>Members who pass this house&rsquo;s test may contribute to United World Earth — articles, peace news, and school work, submitted through the desks. The test is the house law, in five questions. Answer all five correctly.</p>
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Test Three — the Law · Contributors</p>
+      <h2 style="margin-top:0">The house-law test</h2>
+      <p>The third test verifies that you know the law of this house — and passing it makes you a contributor to United World Earth: articles, peace news, and school work, submitted through the desks. Five questions. Answer all five correctly.</p>
       <div id="contrib-passed" hidden>
-        <p><strong>You passed.</strong> You are a contributor of this house. Send your work through the desks — the <a href="https://unitedworldearth.com/school.html">School desk</a> for assignments and the <a href="https://unitedworldearth.com/peace.html">Peace desk</a> for peace news and initiatives — under the Contributor Agreement. Your pass is kept on this device; the desks keep the final say on every piece, as the agreement states.</p>
+        <p><strong>You passed all three tests.</strong> Your account stands verified at this desk, and you are a contributor of this house. Send your work through the desks — the <a href="https://unitedworldearth.com/school.html">School desk</a> for assignments and the <a href="https://unitedworldearth.com/peace.html">Peace desk</a> for peace news and initiatives — under the Contributor Agreement. Your pass is kept on this device; the desks keep the final say on every piece, as the agreement states.</p>
       </div>
       <form class="join-form" id="contrib-test" novalidate>
         <div class="field">
@@ -295,7 +302,7 @@
       if (el && el.value === answers[id]) { right++; }
     }
     if (right === total) {
-      try { localStorage.setItem("uweContributor", "passed"); } catch (e) {}
+      try { localStorage.setItem("uweContributor", "passed"); localStorage.setItem("uweLawTest", "passed"); } catch (e) {}
       status.textContent = "";
       showPassed();
     } else {
@@ -313,8 +320,18 @@
   var desk = document.getElementById("desk-content");
   if (!area || !gate || !desk) { return; }
   function passed() { try { return localStorage.getItem("uweIQ") === "passed"; } catch (e) { return false; } }
+  function fillStatus() {
+    function mark(id, ok) { var el = document.getElementById(id); if (el) { el.textContent = ok ? "passed ✓" : "not yet"; } }
+    mark("vs-1", true);
+    mark("vs-2", passed());
+    var law = false; try { law = localStorage.getItem("uweLawTest") === "passed"; } catch (e) {}
+    mark("vs-3", law);
+    var sum = document.getElementById("vs-summary");
+    if (sum && passed() && law) { sum.textContent = "All three tests passed — your account stands verified at this desk. Verified until booted out."; }
+  }
   function apply() {
     if (area.hidden) { return; }
+    fillStatus();
     if (passed()) { gate.hidden = true; desk.hidden = false; }
     else { gate.hidden = false; desk.hidden = true; }
   }
