@@ -78,6 +78,12 @@
     </form>
   </div>
 
+  <div class="panel">
+    <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The standing order of this door</p>
+    <h2 style="margin-top:0">Three checks, verified until removed</h2>
+    <p><strong>The three checks of the door:</strong> your email, your password, and your word — the consent you give when you join. <strong>Once verified, verified until booted out:</strong> a member stays verified, and verification ends only when the house removes someone for cause. That is law and order online — justice and freedom for the internet, with liberty in mind for every user who donates information, and for the policymakers who contribute alongside them to a United World Earth.</p>
+  </div>
+
   <div id="member-area" hidden>
     <h2 style="margin-top:0" id="m-name">Welcome.</h2>
     <p>Signed in as <strong id="m-email"></strong> — you are past the barrier, at the desk. Everything the house publishes passes one gate before it reaches you; what follows is that record, and the doors to every room of the house.</p>
@@ -115,6 +121,64 @@
         <li><a href="https://unitedworldearth.com/store.html">The Store</a></li>
       </ul>
       <p>Your balance: <strong><span class="js-balance">—</span> United World Earth Coins</strong> — earned by presence, by finished workbooks, and by submitted assignments.</p>
+    </div>
+
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Contributors</p>
+      <h2 style="margin-top:0">Become a contributor — take the test</h2>
+      <p>Members who pass this house&rsquo;s test may contribute to United World Earth — articles, peace news, and school work, submitted through the desks. The test is the house law, in five questions. Answer all five correctly.</p>
+      <div id="contrib-passed" hidden>
+        <p><strong>You passed.</strong> You are a contributor of this house. Send your work through the desks — the <a href="https://unitedworldearth.com/school.html">School desk</a> for assignments and the <a href="https://unitedworldearth.com/peace.html">Peace desk</a> for peace news and initiatives — under the Contributor Agreement. Your pass is kept on this device; the desks keep the final say on every piece, as the agreement states.</p>
+      </div>
+      <form class="join-form" id="contrib-test" novalidate>
+        <div class="field">
+          <label>1. Before anything posts, what must every article pass?</label>
+          <select id="ct-q1" required>
+            <option value="">Choose…</option>
+            <option value="a">Nothing — speed matters most</option>
+            <option value="b">The double-check: real, named sources, checked twice, nothing illicit</option>
+            <option value="c">A vote on social media</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>2. A writer&rsquo;s column — their own view — carries which label?</label>
+          <select id="ct-q2" required>
+            <option value="">Choose…</option>
+            <option value="a">Opinion</option>
+            <option value="b">News</option>
+            <option value="c">No label at all</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>3. Under the Contributor Agreement, who owns your work?</label>
+          <select id="ct-q3" required>
+            <option value="">Choose…</option>
+            <option value="a">The site owns it outright</option>
+            <option value="b">Whoever reads it first</option>
+            <option value="c">You do — you give the desk non-exclusive permission to publish it</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>4. What may a submission never contain?</label>
+          <select id="ct-q4" required>
+            <option value="">Choose…</option>
+            <option value="a">Anything illicit, or anything not family-friendly</option>
+            <option value="b">Good news</option>
+            <option value="c">A source link</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>5. Who decides what finally publishes?</label>
+          <select id="ct-q5" required>
+            <option value="">Choose…</option>
+            <option value="a">The contributor, always</option>
+            <option value="b">The desk — publishing is the desk&rsquo;s choice, after the gate</option>
+            <option value="c">No one decides</option>
+          </select>
+        </div>
+        <p class="form-error" id="ct-status" role="alert"></p>
+        <button class="btn" type="submit">Take the test</button>
+      </form>
       <div class="btn-row">
         <button class="btn ghost" type="button" id="m-signout">Sign out</button>
       </div>
@@ -177,6 +241,38 @@
     .catch(function () {
       list.innerHTML = '<li><span>The newsroom&rsquo;s latest could not be read just now — the News desk itself is one click away, above.</span></li>';
     });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("contrib-test");
+  if (!form) { return; }
+  var passedBox = document.getElementById("contrib-passed");
+  var status = document.getElementById("ct-status");
+  function showPassed() {
+    if (passedBox) { passedBox.hidden = false; }
+    form.hidden = true;
+  }
+  try { if (localStorage.getItem("uweContributor") === "passed") { showPassed(); } } catch (e) {}
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var answers = { "ct-q1": "b", "ct-q2": "a", "ct-q3": "c", "ct-q4": "a", "ct-q5": "b" };
+    var right = 0, total = 0;
+    for (var id in answers) {
+      total++;
+      var el = document.getElementById(id);
+      if (el && el.value === answers[id]) { right++; }
+    }
+    if (right === total) {
+      try { localStorage.setItem("uweContributor", "passed"); } catch (e) {}
+      status.textContent = "";
+      showPassed();
+    } else {
+      status.textContent = "That is " + right + " of " + total + ". The house law is on the Values and Peace pages — read, and try again. There is no penalty for trying.";
+    }
+  });
 })();
 </script>
 </body>
