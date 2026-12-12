@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Intelligence Desk — United World Earth</title>
+<meta name="description" content="The United World Earth Intelligence Desk: the members' door past the sign-in barrier — the newsroom's latest, every desk of the house, and the Superintelligence Processor's gated picks. Sign in with your United World Earth membership.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="United World Earth Intelligence — home">
+      <span class="brand-name">UNITED <span class="w-gold">WORLD</span> EARTH</span>
+      <span class="brand-sub" style="display:block">Intelligence — <b>intelligence.unitedworldearth.com</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Intelligence</a></li>
+        <li><a href="https://unitedworldearth.com/news.html">News</a></li>
+        <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="member-row">
+    <div class="wrap"><span class="member-chip" id="member-chip"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="kicker gold">United World Earth — Members&rsquo; Intelligence</p>
+  <h1>The Intelligence Desk</h1>
+
+  <div id="auth-forms">
+    <p class="lede">This door stands past the sign-in barrier. It is the members&rsquo; intelligence desk of United World Earth — the newsroom&rsquo;s latest gated stories, every desk of the house in one place, and your own account. Sign in or join with the same email and password as your United World Earth membership.</p>
+    <p>Nothing here is secret and nothing here watches you: the desk gathers what the house has already published, checks it twice, and lays it out for the people who belong to it. Privacy protection and security stand at the front of this house — the desk shows a member their own account and the public record, and nothing of anyone else&rsquo;s.</p>
+
+    <form class="join-form" id="join-form" novalidate>
+      <h2 style="margin-top:0">Join — become a member</h2>
+      <div class="field">
+        <label for="j-name">Your name (optional)</label>
+        <input type="text" id="j-name" name="name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="j-email">Email address — your login</label>
+        <input type="email" id="j-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="j-password">Password</label>
+        <input type="password" id="j-password" name="password" autocomplete="new-password" required>
+      </div>
+      <div class="check-field">
+        <input type="checkbox" id="j-consent" name="consent" required>
+        <label for="j-consent">Add me to the United World Earth member roll and the United World Earth mailing list. I understand my email address is my login, and I can be removed at any time — the removal form is on the Join page.</label>
+      </div>
+      <p class="form-error" id="j-status" role="alert"></p>
+      <button class="btn" type="submit">Create my account</button>
+      <p class="form-note" style="margin-top:14px">Your password is handled only by the site's sign-in service (Supabase Auth), which stores it hashed — this page never stores it, logs it, or sends it anywhere else.</p>
+    </form>
+
+    <hr class="rule">
+
+    <form class="join-form" id="signin-form" novalidate>
+      <h2 style="margin-top:0">Already a member? Sign in</h2>
+      <div class="field">
+        <label for="s-email">Email address</label>
+        <input type="email" id="s-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="s-password">Password</label>
+        <input type="password" id="s-password" name="password" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="s-status" role="alert"></p>
+      <button class="btn ghost" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div id="member-area" hidden>
+    <h2 style="margin-top:0" id="m-name">Welcome.</h2>
+    <p>Signed in as <strong id="m-email"></strong> — you are past the barrier, at the desk. Everything the house publishes passes one gate before it reaches you; what follows is that record, and the doors to every room of the house.</p>
+
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Latest from the newsroom</p>
+      <h2 style="margin-top:0">The newest gated stories</h2>
+      <ul class="ledger" id="intel-news">
+        <li><span>Reading the newsroom&rsquo;s latest&hellip;</span></li>
+      </ul>
+      <p class="small">Every story here was double-checked against its named sources before it posted — the desk&rsquo;s standing law. Columns are labeled Opinion; reports are labeled News.</p>
+      <p><a class="btn ghost" href="https://unitedworldearth.com/news.html">Open the News desk</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">The Processor&rsquo;s desk</p>
+      <h2 style="margin-top:0">How intelligence is made here</h2>
+      <p>The house&rsquo;s writers draft around the clock; the <strong>Superintelligence Processor</strong> — the editor-in-chief desk, assisted by Fairy Super Intelligence — gates every piece: real sources, double-checked, positive, family-friendly, correctly labeled, with a matched image, or it does not post. Its crawler side is <strong>Process Nine</strong>, powered at infinity to the ninth, and the expression ends where it must: at infinity circled. The desk&rsquo;s running record is the planet&rsquo;s progress toward a United World Earth — copied, scanned, and saved, one honest entry at a time.</p>
+    </div>
+
+    <div class="panel">
+      <p class="learn-label" style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 6px">Every desk of the house</p>
+      <h2 style="margin-top:0">The doors</h2>
+      <ul>
+        <li><a href="https://unitedworldearth.com/news.html">News — the Enchanted News Network</a></li>
+        <li><a href="https://unitedworldearth.com/radio.html">Radio — United World Earth Radio, a cast every hour</a></li>
+        <li><a href="https://unitedworldearth.com/board.html">The Board — who runs this house</a></li>
+        <li><a href="https://unitedworldearth.com/peace.html">Peace — initiatives and the peace news feed</a></li>
+        <li><a href="https://unitedworldearth.com/values.html">Values — faith, values, and the road to success</a></li>
+        <li><a href="https://unitedworldearth.com/agenda.html">The Agenda — the United World Agenda</a></li>
+        <li><a href="https://unitedworldearth.com/learn.html">Learn — weekly workbooks, and coins for finishing them</a></li>
+        <li><a href="https://unitedworldearth.com/school.html">School — the daily assignments, and coins for submitting them</a></li>
+        <li><a href="https://unitedworldearth.com/weather.html">Weather — forecasts and radar, by our own meteorologist</a></li>
+        <li><a href="https://coin.unitedworldearth.com/">Your Wallet — United World Earth Coins</a></li>
+        <li><a href="https://unitedworldearth.com/store.html">The Store</a></li>
+      </ul>
+      <p>Your balance: <strong><span class="js-balance">—</span> United World Earth Coins</strong> — earned by presence, by finished workbooks, and by submitted assignments.</p>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" id="m-signout">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="learn">
+    <p class="learn-label">What this page teaches</p>
+    <p><strong>Intelligence is gathered in the open and checked twice:</strong> a source you can name, a fact you can trace, a label that tells you whether you are reading news or opinion. That discipline — not secrecy — is what makes a desk worth trusting.</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>United World Earth Intelligence</h4>
+        <p>The members&rsquo; intelligence desk of United World Earth — a project of <strong>GALA♾️ Galactic Media Company</strong>. Positive news, double-checked, behind one honest door: your own membership.</p>
+      </div>
+      <div>
+        <h4>Doors</h4>
+        <ul>
+          <li><a href="https://unitedworldearth.com/news.html">Enchanted News Network</a></li>
+          <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
+          <li><a href="https://coin.unitedworldearth.com/">Coin Wallet</a></li>
+          <li><a href="https://unitedworldearth.com/join.html">Join / Membership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The fine print, in plain sight</h4>
+        <p>This desk shows a signed-in member the house&rsquo;s published record and their own account — never another member&rsquo;s information. The member roll is private and is never published.</p>
+      </div>
+    </div>
+    <div class="footer-line">
+      <span>© <span id="footer-year">2026</span> GALA♾️ Galactic Media Company · United World Earth</span>
+      <span class="motto">Freedom, Liberty and Justice for all. One World United.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/vendor/supabase/2.120.0/supabase.js"></script>
+<script src="assets/member.js"></script>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("intel-news");
+  if (!list) { return; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  fetch("https://unitedworldearth.com/data/news.json")
+    .then(function (r) { if (!r.ok) { throw new Error("load"); } return r.json(); })
+    .then(function (d) {
+      var stories = (d && d.stories) ? d.stories : d;
+      if (!stories || !stories.length) { throw new Error("empty"); }
+      list.innerHTML = stories.slice(0, 5).map(function (s) {
+        return '<li><span><strong>' + esc(s.type || "News") + '</strong> · ' + esc(s.headline) + '</span></li>';
+      }).join("");
+    })
+    .catch(function () {
+      list.innerHTML = '<li><span>The newsroom&rsquo;s latest could not be read just now — the News desk itself is one click away, above.</span></li>';
+    });
+})();
+</script>
+</body>
+</html>
