@@ -9,7 +9,7 @@ who get past sign in barrier."
 project as the main site, `ybfqhbbpntfsvzkixrmd` — email + password), then the
 member's intelligence desk: the newest gated stories from the newsroom, the
 Superintelligence Processor's method, and the doors to every desk of the house.
-It runs the same `assets/member.js` as the main and coin sites.
+It runs the same `assets/member.js` as the main site.
 
 ## Deploy (parent step)
 

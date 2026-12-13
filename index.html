@@ -164,13 +164,12 @@
         <li><a href="https://unitedworldearth.com/peace.html">Peace — initiatives and the peace news feed</a></li>
         <li><a href="https://unitedworldearth.com/values.html">Values — faith, values, and the road to success</a></li>
         <li><a href="https://unitedworldearth.com/agenda.html">The Agenda — the United World Agenda</a></li>
-        <li><a href="https://unitedworldearth.com/learn.html">Learn — weekly workbooks, and coins for finishing them</a></li>
-        <li><a href="https://unitedworldearth.com/school.html">School — the daily assignments, and coins for submitting them</a></li>
+        <li><a href="https://unitedworldearth.com/learn.html">Learn — weekly workbooks</a></li>
+        <li><a href="https://unitedworldearth.com/school.html">School — the daily assignments</a></li>
         <li><a href="https://unitedworldearth.com/weather.html">Weather — forecasts and radar, by our own meteorologist</a></li>
-        <li><a href="https://coin.unitedworldearth.com/">Your Wallet — United World Earth Coins</a></li>
+        
         <li><a href="https://unitedworldearth.com/store.html">The Store</a></li>
       </ul>
-      <p>Your balance: <strong><span class="js-balance">—</span> United World Earth Coins</strong> — earned by presence, by finished workbooks, and by submitted assignments.</p>
     </div>
 
     <div class="panel">
@@ -268,13 +267,13 @@
         <div class="field">
           <label for="wr-agree" style="display:flex;gap:8px;align-items:flex-start">
             <input type="checkbox" id="wr-agree" name="agree" required style="margin-top:4px">
-            <span>I agree to the Contributor Agreement: the work is mine or I have the right to share it; I give United World Earth non-exclusive permission to publish it under my byline; I keep ownership; no payment is promised beyond the house&rsquo;s published writer reward; and publishing is the desk&rsquo;s choice, after the gate.</span>
+            <span>I agree to the Contributor Agreement: the work is mine or I have the right to share it; I give United World Earth non-exclusive permission to publish it under my byline; I keep ownership; no payment is promised; and publishing is the desk&rsquo;s choice, after the gate.</span>
           </label>
         </div>
         <p class="form-error" id="wr-status" role="alert"></p>
         <button class="btn" type="submit">Send it to the desk</button>
       </form>
-      <p class="small">What happens next: the desk reads every piece and puts it through the same gate as the house&rsquo;s own writers — real sources, checked twice, positive and family-friendly, News and Opinion honestly labeled. If your piece is selected, it publishes on the news desk under your byline and earns <strong>10 United World Earth Coins</strong> under the house&rsquo;s writer-reward rail — earned with knowledge and wisdom, and recorded in the ledger like every coin.</p>
+      <p class="small">What happens next: the desk reads every piece and puts it through the same gate as the house&rsquo;s own writers — real sources, checked twice, positive and family-friendly, News and Opinion honestly labeled. If your piece is selected, it publishes on the news desk under your byline.</p>
     </div>
     </div><!-- /#desk-content -->
   </div>
@@ -298,7 +297,7 @@
         <ul>
           <li><a href="https://unitedworldearth.com/news.html">Enchanted News Network</a></li>
           <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
-          <li><a href="https://coin.unitedworldearth.com/">Coin Wallet</a></li>
+          
           <li><a href="join.html">Sign Up for Intelligence</a></li>
           <li><a href="https://unitedworldearth.com/join.html">Join / Membership</a></li>
         </ul>
@@ -471,7 +470,7 @@
     }).then(function (r) {
       busy = false;
       if (r.ok) {
-        status.textContent = "Received — your piece is in the desk's queue. It will be read and double-checked like the house's own; if it is selected, it publishes under your byline and earns 10 United World Earth Coins.";
+        status.textContent = "Received — your piece is in the desk's queue. It will be read and double-checked like the house's own; if it is selected, it publishes under your byline.";
         form.reset();
       } else {
         status.textContent = "The desk could not take your piece just now. Please try again in a moment.";

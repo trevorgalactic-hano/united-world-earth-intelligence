@@ -33,7 +33,7 @@
 
   <p class="kicker gold">United World Earth — Sign Up</p>
   <h1>Sign Up for Intelligence</h1>
-  <p class="lede">One original account runs the whole house. Sign up here — on the Intelligence Desk's own door — and the <strong>same email and password</strong> opens every United World Earth site: the News desk, the Coin wallet, the School, TNT OS, and this desk. No second account, no separate intelligence login.</p>
+  <p class="lede">One original account runs the whole house. Sign up here — on the Intelligence Desk's own door — and the <strong>same email and password</strong> opens every United World Earth site: the News desk, the School, TNT OS, and this desk. No second account, no separate intelligence login.</p>
   <p>Membership is two fields — an email and a password. There are no dues and nothing to buy. Your account is yours: the desk shows you your own record and the public record, and nothing of anyone else's.</p>
 
 <div id="auth-forms">
@@ -140,7 +140,7 @@
         <ul>
           <li><a href="https://unitedworldearth.com/news.html">Enchanted News Network</a></li>
           <li><a href="https://unitedworldearth.com/">United World Earth</a></li>
-          <li><a href="https://coin.unitedworldearth.com/">Coin Wallet</a></li>
+          
           <li><a href="https://unitedworldearth.com/join.html">Join / Membership</a></li>
         </ul>
       </div>
@@ -312,7 +312,7 @@
     }).then(function (r) {
       busy = false;
       if (r.ok) {
-        status.textContent = "Received — your piece is in the desk's queue. It will be read and double-checked like the house's own; if it is selected, it publishes under your byline and earns 10 United World Earth Coins.";
+        status.textContent = "Received — your piece is in the desk's queue. It will be read and double-checked like the house's own; if it is selected, it publishes under your byline.";
         form.reset();
       } else {
         status.textContent = "The desk could not take your piece just now. Please try again in a moment.";
